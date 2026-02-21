@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-kirmizi: #B91C1C;
+  --color-altin: #D4A017;
+  --color-koyu: #1C1917;
+  --color-bej: #FBF7F0;
+  --color-krem: #F5EDE0;
+  --color-toprak: #8B6914;
+  --color-zeytin: #6B7B3A;
+  --color-bakir: #B87333;
+  --color-gri-sicak: #78716C;
+  --color-gri-acik: #E7E5E4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body text-koyu bg-krem antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-kirmizi text-white px-8 py-3 rounded font-body font-bold text-sm uppercase tracking-wider transition-all duration-200 hover:bg-kirmizi-dark hover:-translate-y-0.5 hover:shadow-lg;
+  }
+  .btn-secondary {
+    @apply bg-transparent text-koyu border-2 border-koyu px-8 py-3 rounded font-body font-bold text-sm uppercase tracking-wider transition-all duration-200 hover:bg-koyu hover:text-white;
+  }
+  .btn-gold {
+    @apply bg-altin text-white px-8 py-3 rounded font-body font-bold text-sm uppercase tracking-wider transition-all duration-200 hover:bg-toprak hover:-translate-y-0.5 hover:shadow-lg;
+  }
+  .card {
+    @apply bg-bej rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(28,25,23,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(28,25,23,0.12)];
+  }
+  .accent-line {
+    @apply h-0.5 bg-altin w-20;
+  }
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .nav-link {
+    @apply font-body text-sm font-normal tracking-wider uppercase px-4 py-2 transition-colors duration-200 hover:text-kirmizi relative;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 w-0 h-0.5 bg-kirmizi transition-all duration-300 -translate-x-1/2;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-krem); }
+::-webkit-scrollbar-thumb { background: var(--color-gri-sicak); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-kirmizi); }
+::selection { background-color: var(--color-kirmizi); color: white; }
